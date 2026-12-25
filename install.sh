@@ -9,13 +9,12 @@ ports_dir="/userdata/roms/ports"
 
 base_url="https://raw.githubusercontent.com/tomghub/kytyps5/main"
 
-if [ ! -d "$install_dir" ] || [ ! -x "$install_dir/kyty_emulator" ]; then
-    {
-        echo "KytyPS5 is not installed in $install_dir. Install KytyPS5 first."
-        echo "Run: curl -fsSL https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/main/kytyps5.sh | sh"
-    } >&2
-    exit 1
-fi
+is_batocera() {
+    if [ -r /etc/os-release ] && grep -qiE '^(ID|NAME)=.*batocera' /etc/os-release; then
+        return 0
+    fi
+    [ -d /userdata/system ] && command -v batocera-es-swissknife >/dev/null 2>&1
+}
 
 download() {
     local dst="$1" url="$2" tmp="${1}.tmp.$$"
@@ -26,6 +25,21 @@ download() {
     fi
     mv -f "$tmp" "$dst"
 }
+
+#batocera detected?
+if ! is_batocera; then
+    echo "This script requires Batocera." >&2
+    exit 1
+fi
+
+#kytyps5 installed?
+if [ ! -d "$install_dir" ] || [ ! -x "$install_dir/kyty_emulator" ]; then
+    {
+        echo "KytyPS5 is not installed in $install_dir. Install KytyPS5 first."
+        echo "Run: curl -fsSL https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/main/kytyps5.sh | sh"
+    } >&2
+    exit 1
+fi
 
 # Install updater
 download "$install_dir/kyty-updater.sh" "$base_url/extra/kyty-updater.sh"
