@@ -46,12 +46,22 @@ download "$install_dir/kyty-updater.sh" "$base_url/extra/kyty-updater.sh"
 download "$ports_dir/kytyps5 updater.sh" "$base_url/roms/ports/kytyps5 updater.sh"
 chmod +x "$install_dir/kyty-updater.sh" "$ports_dir/kytyps5 updater.sh"
 
-# Remove custom.sh entry because it is not working without BUA in Batocera 43+
-if [ -f /userdata/system/custom.sh ]; then
-    sed -i '/\/userdata\/system\/configs\/kytyps5\/restore_desktop_entry\.sh/d' /userdata/system/custom.sh
+# Remove custom.sh entry and helper files because it is not working without BUA in Batocera 43+
+if [ -d /userdata/system/configs/kytyps5 ] || [ -f /usr/share/applications/KytyPS5.desktop ]; then
+    printf 'Remove custom BUA KytyPS5 entries (yes only if you dont want to use BUA launcher)? [y/N] '
+    read -r reply </dev/tty
+    case "$reply" in
+        [yY]|[yY][eE][sS])
+            if [ -f /userdata/system/custom.sh ]; then
+                sed -i '/\/userdata\/system\/configs\/kytyps5\/restore_desktop_entry\.sh/d' /userdata/system/custom.sh
+            fi
+            rm -rf /userdata/system/configs/kytyps5 /usr/share/applications/KytyPS5.desktop
+            ;;
+        *)
+            echo "Skipped BUA cleanup."
+            ;;
+    esac
 fi
-rm -rf /userdata/system/configs/kytyps5
-rm -f /usr/share/applications/KytyPS5.desktop
 
 # Add F1 > Applications entry for Kyty's launcher window
 echo "Creating desktop entry..."
