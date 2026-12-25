@@ -48,7 +48,7 @@ chmod +x "$install_dir/kyty-updater.sh" "$ports_dir/kytyps5 updater.sh"
 
 # Remove custom.sh entry and helper files because it is not working without BUA in Batocera 43+
 if [ -d /userdata/system/configs/kytyps5 ] || [ -f /usr/share/applications/KytyPS5.desktop ]; then
-    printf 'Remove custom BUA KytyPS5 f1 launcher entries (yes only if you *dont* want to use BUA launcher)? [y/N] '
+    printf 'Remove deprecated BUA KytyPS5 f1 launcher entries (yes only if you *dont* want to use BUA launcher)? [y/N] '
     read -r reply </dev/tty
     case "$reply" in
         [yY]|[yY][eE][sS])
