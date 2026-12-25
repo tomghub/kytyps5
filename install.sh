@@ -7,7 +7,7 @@ set -u
 install_dir="/userdata/system/add-ons/kytyps5"
 ports_dir="/userdata/roms/ports"
 
-base_url="https://github.com/tomghub/kytyps5/raw/main"
+base_url="https://raw.githubusercontent.com/tomghub/kytyps5/main"
 
 if [ ! -d "$install_dir" ] || [ ! -x "$install_dir/kyty_emulator" ]; then
     {
