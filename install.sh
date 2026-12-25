@@ -12,7 +12,7 @@ base_url="https://github.com/tomghub/kytyps5/raw/main/kytyps5"
 if [ ! -d "$install_dir" ] || [ ! -x "$install_dir/kyty_emulator" ]; then
     {
         echo "KytyPS5 is not installed in $install_dir. Install KytyPS5 first."
-        echo "Run: curl -fsSL https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/main/kytyps5/kytyps5.sh | sh"
+        echo "Run: curl -fsSL https://github.com/batocera-unofficial-addons/batocera-unofficial-addons/raw/main/kytyps5.sh | sh"
     } >&2
     exit 1
 fi
