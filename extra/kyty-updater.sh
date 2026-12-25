@@ -27,6 +27,7 @@ fi
 release_id="${digest:-$kyty_url}"
 if [ -x "$install_dir/kyty_emulator" ] && [ -f "$state_file" ] && [ "$(cat "$state_file")" = "$release_id" ]; then
     echo "KytyPS5 is already up to date."
+    sleep 5
     exit 0
 fi
 
